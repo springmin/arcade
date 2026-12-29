@@ -111,10 +111,12 @@
 
     IlcHostRuntimeIdentifier/IlcTargetOS are set to $(NETCoreSdkRuntimeIdentifier)/$(TargetOS).
     This is needed because the logic in SingleEntry.targets does not work when using a non-portable SDK to build an SDK with a different non-portable RID.
+    Crossgen2TargetOS does the same for the SDK's ReadyToRun targets.
   -->
   <PropertyGroup Condition="'$(DotNetBuildSourceOnly)' == 'true'">
     <IlcHostRuntimeIdentifier Condition="'$(IlcHostRuntimeIdentifier)' == ''">$(NETCoreSdkRuntimeIdentifier)</IlcHostRuntimeIdentifier>
     <IlcTargetOS Condition="'$(IlcTargetOS)' == ''">$(TargetOS)</IlcTargetOS>
+    <Crossgen2TargetOS Condition="'$(Crossgen2TargetOS)' == ''">$(TargetOS)</Crossgen2TargetOS>
   </PropertyGroup>
   <ItemGroup Condition="'$(DotNetBuildSourceOnly)' == 'true'">
     <KnownRuntimePack Update="@(KnownRuntimePack->WithMetadataValue('Identity', 'Microsoft.NETCore.App'))">
